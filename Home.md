@@ -1,5 +1,8 @@
 Welcome to the koreatech_langchain_withRAGs wiki!
 
+링크 목록 내용 분석해 알맞은 단원 나누고 나눈 단원마다 md 파일 작성
+[링크 목록]
+
 [https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n01\_what\_is\_langchain/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n01_what_is_langchain/README.md)
 [https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n02\_langchain\_llm/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n02_langchain_llm/README.md)
 [https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n03\_langchain\_prompt\_template/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n03_langchain_prompt_template/README.md)
