@@ -1,29 +1,424 @@
-Welcome to the koreatech_langchain_withRAGs wiki!
+## 📋 전체 구조 개요
 
-링크 목록 내용 분석해 알맞은 단원 나누고 나눈 단원마다 md 파일 작성
-[링크 목록]
+```mermaid
+graph TB
+    A[제1부: LangChain 기초] --> B[제2부: 데이터 처리 & 임베딩]
+    B --> C[제3부: 벡터 저장소]
+    C --> D[제4부: 검색 시스템]
+    
+    A --> A1[LLM 연동]
+    A --> A2[프롬프트 템플릿]
+    A --> A3[체인 & 메모리]
+    
+    B --> B1[문서 로더]
+    B --> B2[텍스트 분할]
+    B --> B3[임베딩 생성]
+    
+    C --> C1[파일 기반 저장소]
+    C --> C2[관계형 DB]
+    C --> C3[NoSQL DB]
+    C --> C4[전용 벡터 DB]
+    
+    D --> D1[유사도 검색]
+    D --> D2[MMR 검색]
+    D --> D3[앙상블 검색]
+    D --> D4[자가 쿼리]
+```
 
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n01\_what\_is\_langchain/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n01_what_is_langchain/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n02\_langchain\_llm/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n02_langchain_llm/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n03\_langchain\_prompt\_template/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n03_langchain_prompt_template/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n04\_langchain\_output\_parser/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n04_langchain_output_parser/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n05\_langchain\_chain/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n05_langchain_chain/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n06\_langchain\_memory/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n06_langchain_memory/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n07\_langchain\_document\_loader/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n07_langchain_document_loader/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n08\_langchain\_text\_splitter/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n08_langchain_text_splitter/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n09\_langchain\_text\_embedding/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n09_langchain_text_embedding/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n10\_VectorStore\_ChromaDB/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n10_VectorStore_ChromaDB/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n11\_VectorStore\_FAISS/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n11_VectorStore_FAISS/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n12\_VectorStore\_PostgreSQL/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n12_VectorStore_PostgreSQL/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n13\_VectorStore\_Redis/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n13_VectorStore_Redis/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n14\_VectorStore\_Weaviate/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n14_VectorStore_Weaviate/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n15\_VectorStore\_ElasticSearch/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n15_VectorStore_ElasticSearch/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n16\_VectorStore\_Cassandra/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n16_VectorStore_Cassandra/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n17\_VectorStore\_MongoDB/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n17_VectorStore_MongoDB/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n18\_VectorStore\_OpenSearch/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n18_VectorStore_OpenSearch/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n19\_VectorStore\_Milvus/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n19_VectorStore_Milvus/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n20\_VectorStore\_Pinecones/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n20_VectorStore_Pinecones/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n21\_Retriever\_Similarity/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n21_Retriever_Similarity/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n22\_Retriever\_MMR/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n22_Retriever_MMR/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n23\_Retriever\_ensemble/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n23_Retriever_ensemble/README.md)
-[https://github.com/yoju-lab/koreatech\_langchain\_withRAGs/blob/main/codes/n24\_Retriever\_selfquery/README.md](https://www.google.com/search?q=https://github.com/yoju-lab/koreatech_langchain_withRAGs/blob/main/codes/n24_Retriever_selfquery/README.md)
+---
+
+## 🏗️ 제1부: LangChain 기초 (Foundation)
+
+### 핵심 구성 요소
+
+| 구성 요소 | 역할 | 주요 기능 | RAG에서의 중요성 |
+|-----------|------|-----------|------------------|
+| **Models** | LLM 통합 인터페이스 | GPT, Claude, HF 모델 연동 | 최종 답변 생성 엔진 |
+| **Prompts** | 효과적 프롬프트 관리 | 템플릿, 동적 생성 | 검색 결과 활용 최적화 |
+| **Chains** | 워크플로우 연결 | 순차/조건부 실행 | RAG 파이프라인 구성 |
+| **Memory** | 컨텍스트 관리 | 대화 이력 보존 | 대화형 RAG 구현 |
+| **Document Loaders** | 데이터 수집 | 다양한 소스 지원 | 지식베이스 구축 |
+| **Retrievers** | 정보 검색 | 벡터/키워드 검색 | 관련 정보 추출 |
+
+### LLM 선택 가이드
+
+```mermaid
+flowchart TD
+    A[LLM 선택] --> B{비용 고려사항}
+    B -->|무료| C[HuggingFace 오픈소스]
+    B -->|종량제| D[OpenAI/Anthropic]
+    B -->|구독제| E[엔터프라이즈 서비스]
+    
+    A --> F{성능 요구사항}
+    F -->|최고 품질| G[GPT-4, Claude-3]
+    F -->|균형잡힌 성능| H[GPT-3.5, Claude-Haiku]
+    F -->|고속 처리| I[로컬 모델]
+    
+    A --> J{특수 요구사항}
+    J -->|긴 컨텍스트| K[Claude-3 200K토큰]
+    J -->|코드 생성| L[GPT-4, CodeLlama]
+    J -->|프라이버시| M[로컬 Ollama]
+```
+
+### 프롬프트 엔지니어링 패턴
+
+| 패턴 | 구조 | 적용 사례 | 효과 |
+|------|------|-----------|------|
+| **STAR** | Situation-Task-Action-Result | 복잡한 분석 작업 | 체계적 사고 유도 |
+| **APE** | Action-Purpose-Expectation | 명확한 지시 전달 | 정확한 출력 형식 |
+| **Few-shot** | 예제 → 패턴 학습 | 일관된 응답 형식 | 품질 향상 |
+| **Chain-of-Thought** | 단계별 추론 과정 | 논리적 문제 해결 | 정확도 증대 |
+
+---
+
+## 📊 제2부: 데이터 처리 및 임베딩
+
+### 데이터 파이프라인
+
+```mermaid
+graph LR
+    A[원본 문서] --> B[Document Loader]
+    B --> C[Text Splitter]
+    C --> D[Embedding Model]
+    D --> E[Vector Store]
+    
+    B --> B1[PDF/Word/CSV 등]
+    C --> C1[청크 크기 최적화]
+    D --> D1[OpenAI/Sentence-BERT]
+    E --> E1[ChromaDB/Pinecone 등]
+```
+
+### 문서 로더 유형별 특성
+
+| 로더 유형 | 지원 형식 | 장점 | 주의사항 | 추천 사용 사례 |
+|-----------|-----------|------|----------|---------------|
+| **파일 기반** | PDF, Word, Excel, CSV | 오프라인 처리 가능 | 대용량 파일 메모리 사용량 | 정적 문서 처리 |
+| **웹 기반** | HTML, API, 크롤링 | 실시간 데이터 수집 | Rate limiting 고려 | 동적 콘텐츠 수집 |
+| **DB 기반** | SQL, NoSQL, Vector DB | 구조화된 데이터 | 연결 관리 복잡 | 기존 시스템 통합 |
+| **클라우드** | S3, Google Drive | 확장성 우수 | API 비용 발생 | 대규모 운영 환경 |
+
+### 텍스트 분할 전략
+
+```mermaid
+flowchart TD
+    A[텍스트 분할] --> B{분할 기준}
+    B --> C[문자 수 기반]
+    B --> D[토큰 수 기반]
+    B --> E[의미 기반]
+    
+    C --> C1[빠른 처리]
+    D --> D1[정확한 토큰 관리]
+    E --> E1[의미 보존]
+    
+    A --> F{청크 크기 선택}
+    F --> G[작은 청크<br/>100-300 토큰]
+    F --> H[중간 청크<br/>300-800 토큰]
+    F --> I[큰 청크<br/>800-1500 토큰]
+    
+    G --> G1[정밀 검색]
+    H --> H1[균형잡힌 성능]
+    I --> I1[맥락 보존]
+```
+
+### 임베딩 모델 비교
+
+| 모델 | 차원 | 언어 지원 | 성능 | 비용 | 적합한 용도 |
+|------|------|-----------|------|------|-------------|
+| **OpenAI text-embedding-ada-002** | 1536 | 다국어 우수 | 높음 | 중간 | 범용 목적 |
+| **Sentence-BERT** | 768 | 영어 중심 | 높음 | 무료 | 연구/개발 |
+| **multilingual-E5** | 1024 | 다국어 특화 | 높음 | 무료 | 다국어 환경 |
+| **KoSentenceBERT** | 768 | 한국어 특화 | 중간 | 무료 | 한국어 전용 |
+
+---
+
+## 🗄️ 제3부: 벡터 저장소
+
+### 벡터 저장소 분류
+
+```mermaid
+graph TD
+    A[벡터 저장소] --> B[파일 기반]
+    A --> C[관계형 DB]
+    A --> D[NoSQL DB] 
+    A --> E[전용 벡터 DB]
+    A --> F[검색 엔진]
+    A --> G[분산 DB]
+    
+    B --> B1[ChromaDB<br/>FAISS]
+    C --> C1[PostgreSQL<br/>pgvector]
+    D --> D1[Redis<br/>MongoDB]
+    E --> E1[Pinecone<br/>Weaviate<br/>Milvus]
+    F --> F1[Elasticsearch<br/>OpenSearch]
+    G --> G1[Cassandra]
+```
+
+### 선택 매트릭스
+
+| 저장소 | 개발 편의성 | 성능 | 확장성 | 운영 복잡도 | 비용 | 추천 단계 |
+|--------|-------------|------|--------|-------------|------|----------|
+| **ChromaDB** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | 프로토타입 |
+| **FAISS** | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | 성능 중시 |
+| **Pinecone** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐ | 상용 서비스 |
+| **Weaviate** | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ | 중급 프로젝트 |
+| **Milvus** | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐ | ⭐⭐⭐ | 대규모 운영 |
+
+### 단계별 추천 전략
+
+```mermaid
+flowchart LR
+    A[개발 단계] --> A1[ChromaDB/FAISS]
+    A1 --> B[테스트 단계]
+    B --> B1[PostgreSQL/Redis]
+    B1 --> C[운영 단계]
+    C --> C1[Pinecone/Weaviate]
+    C1 --> D[확장 단계]
+    D --> D1[Milvus/Elasticsearch]
+    
+    A --> A2[빠른 프로토타입]
+    B --> B2[기존 인프라 활용]
+    C --> C2[안정성 중시]
+    D --> D2[대용량 처리]
+```
+
+---
+
+## 🔍 제4부: 검색 시스템
+
+### 검색 전략 비교
+
+| 검색 방식 | 핵심 원리 | 장점 | 단점 | 최적 사용 사례 |
+|-----------|-----------|------|------|---------------|
+| **Similarity** | 코사인 유사도 기반 | 빠름, 직관적 | 중복 결과 | 단순 질의응답 |
+| **MMR** | 관련성-다양성 균형 | 다양한 결과 | 계산 복잡 | 탐색적 검색 |
+| **Ensemble** | 다중 방법 조합 | 높은 정확도 | 리소스 소모 | 전문 검색 시스템 |
+| **Self-Query** | LLM 기반 쿼리 최적화 | 지능형 필터링 | LLM 의존성 | 복합 조건 검색 |
+
+### 검색 성능 최적화 전략
+
+```mermaid
+graph TD
+    A[검색 최적화] --> B[인덱싱 최적화]
+    A --> C[쿼리 최적화]
+    A --> D[결과 후처리]
+    
+    B --> B1[적절한 차원 수]
+    B --> B2[인덱스 알고리즘 선택]
+    B --> B3[데이터 분산]
+    
+    C --> C1[쿼리 임베딩 캐싱]
+    C --> C2[배치 처리]
+    C --> C3[병렬 검색]
+    
+    D --> D1[중복 제거]
+    D --> D2[재랭킹]
+    D --> D3[메타데이터 필터링]
+```
+
+### MMR 알고리즘 동작 원리
+
+```mermaid
+sequenceDiagram
+    participant Q as Query
+    participant D as Document Pool
+    participant S as Selected Docs
+    participant M as MMR Calculator
+    
+    Q->>D: Initial similarity search
+    D->>M: Candidate documents
+    M->>M: Calculate relevance score
+    loop Until K documents selected
+        M->>M: Calculate diversity penalty
+        M->>M: MMR = λ×relevance - (1-λ)×max_similarity
+        M->>S: Select highest MMR document
+        S->>M: Update selected set
+    end
+    S->>Q: Return diverse result set
+```
+
+### 앙상블 검색 구성
+
+| 검색 방법 | 가중치 | 강점 | 조합 효과 |
+|-----------|--------|------|-----------|
+| **벡터 검색** | 0.6-0.8 | 의미적 유사성 | 개념적 매칭 |
+| **키워드 검색 (BM25)** | 0.2-0.4 | 정확한 용어 매칭 | 구체적 질의 처리 |
+| **메타데이터 필터** | 조건부 | 구조화된 정보 | 정밀한 범위 제한 |
+
+---
+
+## 🎯 RAG 시스템 전체 아키텍처
+
+### 표준 RAG 파이프라인
+
+```mermaid
+graph TB
+    subgraph "데이터 준비"
+        A[문서 수집] --> B[전처리]
+        B --> C[청킹]
+        C --> D[임베딩]
+        D --> E[벡터 저장]
+    end
+    
+    subgraph "검색 단계"
+        F[사용자 쿼리] --> G[쿼리 임베딩]
+        G --> H[유사도 검색]
+        H --> I[결과 필터링]
+        I --> J[컨텍스트 구성]
+    end
+    
+    subgraph "생성 단계"
+        J --> K[프롬프트 구성]
+        K --> L[LLM 호출]
+        L --> M[응답 생성]
+        M --> N[결과 반환]
+    end
+    
+    E --> H
+```
+
+### 고급 RAG 아키텍처
+
+```mermaid
+graph TB
+    subgraph "입력 처리"
+        A[쿼리 분석] --> B[의도 파악]
+        B --> C[쿼리 확장/재작성]
+    end
+    
+    subgraph "다단계 검색"
+        C --> D[1차 검색: 광범위]
+        D --> E[2차 검색: 정밀]
+        E --> F[3차 재랭킹]
+    end
+    
+    subgraph "컨텍스트 최적화"
+        F --> G[중복 제거]
+        G --> H[관련성 재평가]
+        H --> I[토큰 최적화]
+    end
+    
+    subgraph "답변 생성"
+        I --> J[프롬프트 엔지니어링]
+        J --> K[LLM 생성]
+        K --> L[사실 검증]
+        L --> M[최종 답변]
+    end
+```
+
+---
+
+## 📊 성능 및 품질 지표
+
+### 검색 품질 메트릭
+
+| 메트릭 | 정의 | 계산 방법 | 목표 값 | 개선 방향 |
+|--------|------|-----------|---------|-----------|
+| **Precision@K** | 상위 K개 결과 중 관련 문서 비율 | 관련문서수 / K | > 0.7 | 임계값 조정 |
+| **Recall@K** | 전체 관련 문서 중 검색된 비율 | 검색된관련문서 / 전체관련문서 | > 0.5 | 검색 범위 확대 |
+| **MRR** | 첫 관련 문서 순위의 역수 평균 | 1/순위 평균 | > 0.6 | 랭킹 알고리즘 개선 |
+| **NDCG** | 순위를 고려한 품질 점수 | DCG/IDCG | > 0.8 | 관련성 스코어링 |
+
+### 시스템 성능 지표
+
+```mermaid
+graph LR
+    A[성능 지표] --> B[응답 시간]
+    A --> C[처리량]
+    A --> D[정확도]
+    A --> E[비용 효율]
+    
+    B --> B1[< 2초: 우수]
+    B --> B2[2-5초: 양호]
+    B --> B3[> 5초: 개선 필요]
+    
+    C --> C1[> 100 QPS: 우수]
+    C --> C2[50-100 QPS: 양호]
+    C --> C3[< 50 QPS: 개선 필요]
+    
+    D --> D1[> 90% 만족도]
+    D --> D2[80-90% 만족도]
+    D --> D3[< 80% 개선 필요]
+```
+
+---
+
+## 🛠️ 구현 모범 사례
+
+### 개발 단계별 체크리스트
+
+| 단계 | 핵심 작업 | 성공 기준 | 주요 고려사항 |
+|------|-----------|-----------|---------------|
+| **1. 설계** | 요구사항 분석, 아키텍처 설계 | 명확한 목표 설정 | 데이터 특성, 사용자 패턴 |
+| **2. 데이터 준비** | 수집, 전처리, 청킹 | 고품질 임베딩 생성 | 청크 크기, 중복 제거 |
+| **3. 검색 구현** | 벡터 저장소, 검색 알고리즘 | 목표 정확도 달성 | 성능과 품질 균형 |
+| **4. 생성 최적화** | 프롬프트, LLM 튜닝 | 일관된 고품질 답변 | 환각 현상 최소화 |
+| **5. 운영 준비** | 모니터링, 확장성 | 안정적 서비스 | 비용 최적화, 보안 |
+
+### 일반적인 문제와 해결책
+
+```mermaid
+flowchart TD
+    A[RAG 시스템 문제] --> B[검색 품질 이슈]
+    A --> C[생성 품질 이슈]
+    A --> D[성능 이슈]
+    A --> E[확장성 이슈]
+    
+    B --> B1[해결: 임베딩 모델 개선]
+    B --> B2[해결: 청크 크기 조정]
+    B --> B3[해결: 검색 전략 변경]
+    
+    C --> C1[해결: 프롬프트 최적화]
+    C --> C2[해결: Few-shot 예제]
+    C --> C3[해결: 후처리 검증]
+    
+    D --> D1[해결: 캐싱 전략]
+    D --> D2[해결: 병렬 처리]
+    D --> D3[해결: 인덱스 최적화]
+    
+    E --> E1[해결: 분산 아키텍처]
+    E --> E2[해결: 로드 밸런싱]
+    E --> E3[해결: 클라우드 서비스]
+```
+
+---
+
+## 🎯 결론 및 향후 발전 방향
+
+### RAG 시스템 성숙도 모델
+
+| 레벨 | 특징 | 구현 예시 | 다음 단계 |
+|------|------|-----------|-----------|
+| **L1: 기본** | 단순 벡터 검색 + LLM | ChromaDB + GPT | 검색 품질 개선 |
+| **L2: 개선** | 다중 검색 전략 조합 | MMR + 메타데이터 필터 | 컨텍스트 최적화 |
+| **L3: 고급** | 적응형 검색 + 재랭킹 | Self-Query + 재랭킹 | 실시간 학습 |
+| **L4: 전문가** | 다단계 추론 + 검증 | 그래프 RAG + 사실 검증 | 자율 개선 |
+
+### 기술 트렌드와 미래 전망
+
+```mermaid
+timeline
+    title RAG 기술 발전 로드맵
+    
+    section 현재 (2024)
+        기본 RAG : 벡터 검색 + LLM 생성
+        하이브리드 검색 : 벡터 + 키워드 조합
+        
+    section 단기 (2025)
+        다중 모달 RAG : 텍스트 + 이미지 + 테이블
+        적응형 검색 : 쿼리별 최적화
+        
+    section 중기 (2026-2027)
+        그래프 RAG : 지식 그래프 통합
+        자율 학습 : 피드백 기반 개선
+        
+    section 장기 (2028+)
+        AGI 통합 : 완전 자율 지식 시스템
+        실시간 지식 업데이트 : 동적 학습
+```
+
+### 핵심 성공 요소
+
+1. **데이터 품질**: 고품질 문서 수집과 전처리
+2. **검색 정확도**: 사용자 의도에 맞는 정확한 정보 검색
+3. **생성 품질**: 일관되고 신뢰할 수 있는 답변 생성
+4. **사용자 경험**: 빠르고 직관적인 인터페이스
+5. **운영 효율성**: 비용 효과적이고 확장 가능한 아키텍처
