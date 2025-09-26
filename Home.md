@@ -1,3 +1,5 @@
+- [LangChain RAG 시스템 구축 가이드](https://kwssqktl.gensparkspace.com/)
+
 ## 📋 전체 구조 개요
 
 ```mermaid
